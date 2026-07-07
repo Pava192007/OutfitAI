@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - OutfitAI{% endblock %}
+{% block content %}
+<div class="container-fluid py-4">
+  <div class="hero-card">
+    <div>
+      <p class="eyebrow">Smart wardrobe intelligence</p>
+      <h1 class="display-5 fw-bold">Your style, organized beautifully.</h1>
+      <p class="text-muted">Track every piece, plan your week, and discover outfit combinations that feel effortless.</p>
+    </div>
+    <a href="{{ url_for('wardrobe.wardrobe') }}" class="btn btn-primary btn-lg">Add a piece</a>
+  </div>
+  <div class="row g-4 mt-2">
+    <div class="col-md-4">
+      <div class="glass-card p-4">
+        <div class="d-flex justify-content-between align-items-center">
+          <h5>Total Clothes</h5>
+          <i class="fas fa-shirt fa-2x text-primary"></i>
+        </div>
+        <h2 class="display-6 mt-3">{{ clothes|length }}</h2>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="glass-card p-4">
+        <div class="d-flex justify-content-between align-items-center">
+          <h5>Outfits</h5>
+          <i class="fas fa-layer-group fa-2x text-info"></i>
+        </div>
+        <h2 class="display-6 mt-3">{{ outfits|length }}</h2>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="glass-card p-4">
+        <div class="d-flex justify-content-between align-items-center">
+          <h5>Favorites</h5>
+          <i class="fas fa-heart fa-2x text-danger"></i>
+        </div>
+        <h2 class="display-6 mt-3">{{ favorites|length }}</h2>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

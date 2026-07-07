@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Planner - OutfitAI{% endblock %}
+{% block content %}
+<div class="container-fluid py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <p class="eyebrow">Outfit Planner</p>
+      <h1 class="h3 fw-bold">Build your looks</h1>
+    </div>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#plannerModal">Create outfit</button>
+  </div>
+  <div class="row g-4">
+    {% for outfit in outfits %}
+    <div class="col-md-6">
+      <div class="glass-card p-4">
+        <div class="d-flex justify-content-between">
+          <h5>{{ outfit.name }}</h5>
+          <form method="post" action="{{ url_for('planner.delete_outfit', outfit_id=outfit.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-outline-danger btn-sm">Delete</button>
+          </form>
+        </div>
+        <p class="text-muted">{{ outfit.items|length }} pieces</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="modal fade" id="plannerModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Create outfit</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form method="post">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <div class="mb-3"><label class="form-label">Outfit Name</label><input type="text" name="name" class="form-control" required></div>
+          <div class="row g-3">
+            {% for slot in ['top','bottom','shoes','accessories'] %}
+            <div class="col-md-6">
+              <label class="form-label">{{ slot|capitalize }}</label>
+              <select name="{{ slot }}_id" class="form-select">
+                <option value="">Select item</option>
+                {% for clothing in clothes %}
+                <option value="{{ clothing.id }}">{{ clothing.name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            {% endfor %}
+          </div>
+          <button class="btn btn-primary mt-3">Save outfit</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Calendar - OutfitAI{% endblock %}
+{% block content %}
+<div class="container-fluid py-4">
+  <div class="glass-card p-4">
+    <h2 class="h4 fw-bold">Weekly planner</h2>
+    <p class="text-muted">Assign looks to your calendar and stay ahead of your week.</p>
+    <div class="row g-3 mt-2">
+      {% for outfit in outfits %}
+      <div class="col-md-4">
+        <div class="border rounded-4 p-3">
+          <h5>{{ outfit.name }}</h5>
+          <p class="small text-muted">{{ outfit.items|length }} wardrobe pieces</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}
